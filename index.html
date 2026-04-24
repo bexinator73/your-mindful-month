@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#8ba892">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mindful Month">
+<title>Mindful Month</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%238ba892'/%3E%3Ctext x='90' y='115' font-size='90' text-anchor='middle' fill='white' font-family='system-ui'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: contain; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #faf7f2;
+  color: #2d2a26;
+  line-height: 1.5;
+  padding: 20px 16px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; color: #2d2a26; }
+h2 { font-size: 1.1rem; color: #3d4a3f; margin-bottom: 12px; }
+h3 { font-size: 0.95rem; color: #5a6a5d; }
+.subtitle { color: #7a7068; font-size: 0.9rem; margin-top: 4px; font-style: italic; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #ebe4d8;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(74, 60, 40, 0.04);
+}
+
+/* ===== Welcome screen ===== */
+.screen { display: none; }
+.screen.active { display: block; }
+
+.welcome-hero {
+  background: linear-gradient(135deg, #8ba892 0%, #a8c0a0 100%);
+  color: #fafaf7;
+  border: none;
+  text-align: center;
+  padding: 32px 24px;
+}
+.welcome-hero h1 { color: #ffffff; font-size: 2rem; margin-bottom: 8px; }
+.welcome-leaf { font-size: 2.5rem; margin-bottom: 8px; }
+.welcome-hero p { color: #e8efe6; font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.55; }
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.template-card {
+  background: #ffffff;
+  border: 1.5px solid #ebe4d8;
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-family: inherit;
+  color: #2d2a26;
+}
+.template-card:hover { border-color: #8ba892; background: #f7faf5; transform: translateY(-1px); }
+.template-card:active { transform: scale(0.99); }
+.template-icon { font-size: 1.6rem; margin-bottom: 6px; }
+.template-name { font-size: 1.05rem; font-weight: 600; color: #2d2a26; margin-bottom: 4px; }
+.template-desc { font-size: 0.85rem; color: #7a7068; line-height: 1.45; }
+
+/* ===== Setup form ===== */
+.back-link {
+  display: inline-block;
+  color: #7a7068;
+  font-size: 0.85rem;
+  text-decoration: none;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.back-link:hover { color: #3d4a3f; }
+
+.form-section { margin-bottom: 22px; }
+.form-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a7e70;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.form-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #3d4a3f;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.form-hint {
+  font-size: 0.8rem;
+  color: #8a7e70;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d4ccbc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #faf7f2;
+  color: #2d2a26;
+  transition: border-color 0.15s;
+}
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: #8ba892;
+  background: #ffffff;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+.tiers-grid .form-input { padding: 8px 10px; font-size: 0.9rem; }
+.tier-row-label { font-size: 0.78rem; color: #8a7e70; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.primary-btn {
+  width: 100%;
+  background: #8ba892;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.15s;
+  touch-action: manipulation;
+}
+.primary-btn:hover { background: #7a9b7e; }
+.primary-btn:active { transform: scale(0.99); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #8ba892; cursor: pointer; }
+.checkbox-row label { font-size: 0.9rem; color: #3d4a3f; cursor: pointer; }
+
+.milestones-editor .milestone-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: start;
+}
+@media (max-width: 480px) {
+  .milestones-editor .milestone-row { grid-template-columns: 70px 1fr; }
+}
+
+/* ===== Tracker screen (same spirit as original) ===== */
+.hero {
+  background: linear-gradient(135deg, #8ba892 0%, #a8c0a0 100%);
+  color: #fafaf7;
+  border: none;
+  position: relative;
+}
+.hero h1 { color: #ffffff; }
+.hero .subtitle { color: #e8efe6; }
+.settings-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.settings-btn:hover { background: rgba(255,255,255,0.3); }
+.points-big {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin: 16px 0 2px;
+  letter-spacing: -0.02em;
+}
+.points-label { font-size: 0.85rem; color: #e8efe6; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.reward-progress {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.reward-bar {
+  height: 14px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 7px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.reward-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f4d4a8, #e8b87a);
+  border-radius: 7px;
+  transition: width 0.5s ease;
+}
+.reward-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #ffffff;
+  gap: 8px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 500px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+.stat {
+  background: #ffffff;
+  border: 1px solid #ebe4d8;
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-value { font-size: 1.4rem; font-weight: 700; color: #3d4a3f; }
+.stat-label { font-size: 0.72rem; color: #7a7068; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.milestone {
+  border: 1.5px solid #ebe4d8;
+  border-radius: 10px;
+  padding: 12px;
+  background: #faf7f2;
+  transition: all 0.3s ease;
+}
+.milestone.unlocked { border-color: #8ba892; background: #f1f7ed; }
+.milestone-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.milestone-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #d4ccbc;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 12px; color: #ffffff; font-weight: 700;
+}
+.milestone.unlocked .milestone-check { background: #7a9b7e; border-color: #7a9b7e; }
+.milestone-points { font-weight: 700; color: #3d4a3f; font-size: 0.95rem; }
+.milestone-title { font-size: 0.88rem; color: #2d2a26; margin: 2px 0; font-weight: 500; }
+.milestone-desc { font-size: 0.78rem; color: #7a7068; line-height: 1.4; }
+
+.week { margin-top: 14px; }
+.week-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px; padding: 0 4px; gap: 8px; flex-wrap: wrap;
+}
+.week-title { font-size: 0.95rem; font-weight: 600; color: #3d4a3f; }
+.week-cap { font-size: 0.78rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; }
+.cap-safe { background: #e8f0e4; color: #4a6a4e; }
+.cap-close { background: #fbeed4; color: #8a6a2a; }
+.cap-over { background: #f5dcd4; color: #8a4a3a; }
+
+.week-bar {
+  height: 8px; background: #ebe4d8; border-radius: 4px; overflow: hidden; margin-bottom: 10px;
+}
+.week-bar-fill { height: 100%; background: #a8c0a0; border-radius: 4px; transition: all 0.4s ease; }
+.week-bar-fill.close { background: #e0b060; }
+.week-bar-fill.over { background: #c87060; }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+@media (max-width: 600px) {
+  .days { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+}
+.day {
+  background: #ffffff; border: 1px solid #ebe4d8; border-radius: 10px;
+  padding: 8px 6px; text-align: center; transition: all 0.2s ease;
+}
+.day.logged { border-color: #b8ccb8; background: #fafcf8; }
+.day-date { font-size: 0.65rem; color: #7a7068; text-transform: uppercase; letter-spacing: 0.04em; }
+.day-num { font-size: 0.95rem; font-weight: 700; color: #2d2a26; margin: 2px 0 6px; }
+.day-points { font-size: 0.72rem; font-weight: 600; margin-top: 5px; min-height: 14px; }
+.pt-pos { color: #4a7a50; }
+.pt-neu { color: #7a7068; }
+.pt-neg { color: #b85840; }
+
+.drink-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 4px; }
+.drink-btn {
+  border: 1px solid #d4ccbc; background: #faf7f2; color: #5a5048;
+  border-radius: 6px; padding: 6px 2px; font-size: 0.7rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+  min-height: 28px; touch-action: manipulation;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.drink-btn:active { transform: scale(0.95); }
+.drink-btn:hover { background: #f0ebdf; }
+.drink-btn.selected { background: #7a9b7e; border-color: #7a9b7e; color: #ffffff; }
+.drink-btn.selected.tier-2 { background: #c8a968; border-color: #c8a968; }
+.drink-btn.selected.tier-3 { background: #b85840; border-color: #b85840; }
+
+.encouragement {
+  background: #fdf8ef; border: 1px solid #f0e4cc; border-radius: 12px;
+  padding: 16px 20px; margin-top: 16px; font-size: 0.92rem;
+  color: #5a4a30; font-style: italic; line-height: 1.55;
+}
+.encouragement strong { font-style: normal; color: #3d3420; }
+
+.sync-section {
+  margin-top: 16px; padding: 16px; background: #f5f1ea;
+  border: 1px solid #e4ddcf; border-radius: 12px;
+}
+.sync-section h3 { margin-bottom: 6px; }
+.sync-section p { font-size: 0.85rem; color: #6a6058; margin-bottom: 10px; line-height: 1.5; }
+.sync-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.sync-btn {
+  flex: 1; min-width: 120px; background: #ffffff; border: 1px solid #c8bfae;
+  color: #3d4a3f; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s;
+  touch-action: manipulation;
+}
+.sync-btn:hover { background: #f5f1ea; border-color: #8ba892; }
+
+.share-card {
+  background: #fdf8ef; border: 1px solid #f0e4cc; border-radius: 12px;
+  padding: 16px 20px; margin-top: 16px;
+}
+.share-card p { font-size: 0.88rem; color: #5a4a30; margin-bottom: 10px; }
+.share-btn {
+  background: #c8a968; color: #ffffff; border: none; padding: 10px 18px;
+  border-radius: 8px; font-weight: 600; cursor: pointer; font-family: inherit;
+  font-size: 0.9rem; touch-action: manipulation;
+}
+.share-btn:hover { background: #b89858; }
+
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(30, 25, 20, 0.5); z-index: 100;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.active { display: flex; }
+.modal {
+  background: #ffffff; border-radius: 14px; padding: 20px;
+  max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto;
+}
+.modal h3 { margin-bottom: 8px; color: #2d2a26; }
+.modal p { font-size: 0.88rem; color: #6a6058; margin-bottom: 12px; line-height: 1.5; }
+.modal textarea {
+  width: 100%; min-height: 120px; padding: 10px;
+  border: 1px solid #d4ccbc; border-radius: 8px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 0.78rem;
+  resize: vertical; background: #faf7f2; color: #2d2a26;
+}
+.modal-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+.modal-btn {
+  background: #8ba892; color: #ffffff; border: none;
+  padding: 10px 16px; border-radius: 8px; font-weight: 600;
+  cursor: pointer; font-family: inherit; font-size: 0.9rem;
+}
+.modal-btn.secondary { background: #ffffff; color: #5a5048; border: 1px solid #c8bfae; }
+.modal-btn.danger { background: #b85840; }
+
+.reset-link {
+  display: block; text-align: center; margin-top: 24px;
+  font-size: 0.78rem; color: #a09688; cursor: pointer; text-decoration: underline;
+}
+.reset-link:hover { color: #5a5048; }
+
+.today-badge {
+  display: inline-block; background: #c8a968; color: #ffffff;
+  font-size: 0.58rem; padding: 1px 4px; border-radius: 4px;
+  margin-left: 2px; vertical-align: middle; font-weight: 700; letter-spacing: 0.04em;
+}
+.day.today { border-color: #c8a968; background: #fdf8ef; }
+
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: #3d4a3f; color: #fafcf8;
+  padding: 12px 20px; border-radius: 24px;
+  font-size: 0.9rem; font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 200;
+}
+.toast.show { opacity: 1; }
+
+.credit {
+  text-align: center; margin-top: 28px; font-size: 0.75rem; color: #a8998a;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== WELCOME SCREEN ===== -->
+<div class="screen" id="welcomeScreen">
+  <div class="card welcome-hero">
+    <div class="welcome-leaf">&#127807;</div>
+    <h1>Mindful Month</h1>
+    <p>A gentle way to reset a habit over 30 days. Pick what matters to you, set a reward worth working toward, and let small choices add up.</p>
+  </div>
+
+  <div class="card">
+    <h2>Choose your starting point</h2>
+    <p class="subtitle" style="margin-bottom: 8px;">Pick a template to get going quickly, or build your own from scratch.</p>
+    <div class="template-grid" id="templateGrid"></div>
+  </div>
+
+  <div class="credit">Made with care &middot; Your data stays on your device</div>
+</div>
+
+<!-- ===== SETUP SCREEN ===== -->
+<div class="screen" id="setupScreen">
+  <a class="back-link" id="setupBack">&larr; Back to templates</a>
+  <div class="card">
+    <h1 id="setupTitle">Set up your challenge</h1>
+    <p class="subtitle" id="setupSubtitle" style="margin-bottom: 18px;">Feel free to change anything &mdash; these are starting points, not rules.</p>
+
+    <div class="form-section">
+      <h3>About you</h3>
+      <label class="form-label">Your name (or what to call this)</label>
+      <input type="text" class="form-input" id="setupName" placeholder="e.g., Sarah">
+    </div>
+
+    <div class="form-section">
+      <h3>Your challenge</h3>
+      <label class="form-label">Challenge title</label>
+      <input type="text" class="form-input" id="setupChallengeTitle" placeholder="e.g., Mindful Month">
+      <label class="form-label" style="margin-top: 10px;">Intention (shown under the title)</label>
+      <input type="text" class="form-input" id="setupIntention" placeholder="e.g., A gentle reset">
+      <label class="form-label" style="margin-top: 10px;">What are you tracking?</label>
+      <p class="form-hint">Short word that appears on the buttons. Like "drinks," "minutes," "servings."</p>
+      <input type="text" class="form-input" id="setupHabitLabel" placeholder="e.g., drinks">
+    </div>
+
+    <div class="form-section">
+      <h3>Dates</h3>
+      <div class="form-row">
+        <div>
+          <label class="form-label">Start date</label>
+          <input type="date" class="form-input" id="setupStartDate">
+        </div>
+        <div>
+          <label class="form-label">Duration (days)</label>
+          <input type="number" class="form-input" id="setupDuration" min="7" max="90" value="30">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Your point system</h3>
+      <p class="form-hint">Label what each tier means and how many points it earns. Positive points = good; negative = gentle penalty.</p>
+      <div class="tiers-grid">
+        <div class="tier-row-label">Tier 1 (best)</div>
+        <div class="tier-row-label">Points</div>
+      </div>
+      <div class="tiers-grid">
+        <input type="text" class="form-input" id="tier0Label" placeholder="e.g., 0 drinks">
+        <input type="number" class="form-input" id="tier0Points" placeholder="10">
+      </div>
+      <div class="tiers-grid">
+        <input type="text" class="form-input" id="tier1Label" placeholder="e.g., 1 drink">
+        <input type="number" class="form-input" id="tier1Points" placeholder="5">
+      </div>
+      <div class="tiers-grid">
+        <input type="text" class="form-input" id="tier2Label" placeholder="e.g., 2 drinks">
+        <input type="number" class="form-input" id="tier2Points" placeholder="0">
+      </div>
+      <div class="tiers-grid">
+        <input type="text" class="form-input" id="tier3Label" placeholder="e.g., 3+ drinks">
+        <input type="number" class="form-input" id="tier3Points" placeholder="-10">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Weekly check (optional)</h3>
+      <div class="checkbox-row">
+        <input type="checkbox" id="setupWeeklyCapEnabled">
+        <label for="setupWeeklyCapEnabled">Track a weekly limit or target</label>
+      </div>
+      <div id="weeklyCapFields" style="display:none; margin-top: 10px;">
+        <div class="form-row">
+          <div>
+            <label class="form-label">Direction</label>
+            <select class="form-select" id="setupCapDirection">
+              <option value="less">Limit (stay at or below)</option>
+              <option value="more">Target (aim for at least)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Amount per week</label>
+            <input type="number" class="form-input" id="setupCapAmount" placeholder="7">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Your reward</h3>
+      <label class="form-label">Reward name</label>
+      <p class="form-hint">What are you working toward?</p>
+      <input type="text" class="form-input" id="setupRewardName" placeholder="e.g., Facial, concert ticket, new book">
+      <label class="form-label" style="margin-top: 10px;">Brief description (optional)</label>
+      <input type="text" class="form-input" id="setupRewardDesc" placeholder="e.g., The one at Spa Bloom you've been eyeing">
+      <label class="form-label" style="margin-top: 10px;">Point target to earn it</label>
+      <p class="form-hint">A realistic stretch. 200 is a good default for 30 days.</p>
+      <input type="number" class="form-input" id="setupRewardTarget" value="200">
+    </div>
+
+    <div class="form-section">
+      <h3>Milestone rewards (optional)</h3>
+      <p class="form-hint">Small celebrations along the way. Edit these or leave the defaults.</p>
+      <div id="milestonesEditor" class="milestones-editor"></div>
+    </div>
+
+    <button class="primary-btn" id="setupSave">Start my Mindful Month</button>
+  </div>
+</div>
+
+<!-- ===== TRACKER SCREEN ===== -->
+<div class="screen" id="trackerScreen">
+  <div class="card hero">
+    <button class="settings-btn" id="settingsBtn" title="Settings">&#9881;</button>
+    <h1 id="trackerTitle">Mindful Month</h1>
+    <p class="subtitle" id="trackerSubtitle">A gentle reset</p>
+    <div class="points-big" id="totalPoints">0</div>
+    <div class="points-label">Total Points</div>
+    <div class="reward-progress">
+      <div class="reward-label">
+        <span id="rewardProgressLabel">Progress toward your reward</span>
+        <span id="rewardPct">0%</span>
+      </div>
+      <div class="reward-bar"><div class="reward-fill" id="rewardFill" style="width: 0%"></div></div>
+      <div class="reward-label" style="margin-top: 8px;">
+        <span id="rewardMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-value" id="daysLogged">0</div><div class="stat-label">Days Logged</div></div>
+    <div class="stat"><div class="stat-value" id="bestDays">0</div><div class="stat-label" id="bestDaysLabel">Best Days</div></div>
+    <div class="stat"><div class="stat-value" id="currentStreak">0</div><div class="stat-label">Current Streak</div></div>
+    <div class="stat"><div class="stat-value" id="daysLeft">30</div><div class="stat-label">Days Left</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Milestone Rewards</h2>
+    <p class="subtitle" style="margin-bottom:4px;">Small celebrations along the way.</p>
+    <div class="milestones" id="milestonesDisplay"></div>
+  </div>
+
+  <div class="card">
+    <h2>Daily Check-In</h2>
+    <p class="subtitle" id="dailyCheckInHint" style="margin-bottom: 16px;">Tap a tier for each day.</p>
+    <div id="weeks"></div>
+  </div>
+
+  <div class="encouragement">
+    <strong>A reminder:</strong> This isn't about perfection &mdash; it's about awareness. Some days will be better than others, and that's the point. Each check-in is you paying attention to yourself, which is already a win. Be kind along the way.
+  </div>
+
+  <div class="share-card">
+    <h3 style="margin-bottom: 6px;">Invite a friend</h3>
+    <p>Share this page with someone you'd like to be mindful alongside. They'll get their own clean setup &mdash; your data stays yours.</p>
+    <button class="share-btn" id="shareBtn">Copy share link</button>
+  </div>
+
+  <div class="sync-section">
+    <h3>Moving data between devices</h3>
+    <p>Your data lives on this device. To move it to your phone or desktop, export here and import on the other device.</p>
+    <div class="sync-btns">
+      <button class="sync-btn" id="exportBtn">Export data</button>
+      <button class="sync-btn" id="importBtn">Import data</button>
+    </div>
+  </div>
+
+  <a class="reset-link" id="resetBtn">Reset everything (start a new challenge)</a>
+  <div class="credit">Made with care &middot; Your data stays on your device</div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal">
+    <h3>Export your data</h3>
+    <p>Copy this text and paste it into Import on your other device.</p>
+    <textarea id="exportText" readonly></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" id="exportClose">Close</button>
+      <button class="modal-btn" id="exportCopy">Copy to clipboard</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <h3>Import your data</h3>
+    <p>Paste the text from your other device. This replaces anything logged on this device.</p>
+    <textarea id="importText" placeholder="Paste here..."></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" id="importCancel">Cancel</button>
+      <button class="modal-btn" id="importConfirm">Import</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h3>Settings</h3>
+    <p>Edit your reward, milestones, or start over. Note: changing dates or tiers mid-challenge resets your log.</p>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <button class="modal-btn secondary" id="editSettingsBtn" style="text-align: left;">Edit challenge settings</button>
+      <button class="modal-btn secondary" id="settingsExportBtn" style="text-align: left;">Export my data</button>
+      <button class="modal-btn danger" id="settingsResetBtn" style="text-align: left;">Reset and start over</button>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" id="settingsClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'mindful_month_v1';
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // ===== Templates =====
+  const TEMPLATES = [
+    {
+      id: 'drinks',
+      icon: '&#127863;',
+      name: 'Mindful Drinking',
+      desc: 'Cut back on alcohol. Reset the after-work habit.',
+      challengeTitle: 'Mindful Month',
+      intention: 'A gentle reset on drinking',
+      habitLabel: 'drinks',
+      tiers: [
+        { label: '0', points: 10 },
+        { label: '1', points: 5 },
+        { label: '2', points: 0 },
+        { label: '3+', points: -10 }
+      ],
+      weeklyCap: { enabled: true, direction: 'less', amount: 7 },
+      rewardTarget: 200,
+      rewardName: 'Something special',
+      rewardDesc: 'Pick something you truly want'
+    },
+    {
+      id: 'sugar',
+      icon: '&#127850;',
+      name: 'Less Sugar',
+      desc: 'Reduce sweets, sugary drinks, and desserts.',
+      challengeTitle: 'Sugar Reset',
+      intention: 'A gentler relationship with sugar',
+      habitLabel: 'servings',
+      tiers: [
+        { label: '0', points: 10 },
+        { label: '1', points: 5 },
+        { label: '2', points: 0 },
+        { label: '3+', points: -10 }
+      ],
+      weeklyCap: { enabled: false, direction: 'less', amount: 7 },
+      rewardTarget: 200,
+      rewardName: 'A treat that isn\'t food',
+      rewardDesc: 'Something that feels indulgent'
+    },
+    {
+      id: 'screen',
+      icon: '&#128241;',
+      name: 'Less Screen Time',
+      desc: 'Scroll less in the evenings. Reclaim your time.',
+      challengeTitle: 'Screen Reset',
+      intention: 'More presence, less scrolling',
+      habitLabel: 'hrs scrolling',
+      tiers: [
+        { label: '<1 hr', points: 10 },
+        { label: '1-2 hr', points: 5 },
+        { label: '2-3 hr', points: 0 },
+        { label: '3+ hr', points: -10 }
+      ],
+      weeklyCap: { enabled: false, direction: 'less', amount: 10 },
+      rewardTarget: 200,
+      rewardName: 'A new book or hobby supply',
+      rewardDesc: 'Something to fill the reclaimed time'
+    },
+    {
+      id: 'movement',
+      icon: '&#127939;&#65039;',
+      name: 'More Movement',
+      desc: 'Walk more, stretch more, move more.',
+      challengeTitle: 'Movement Month',
+      intention: 'A kinder body through daily motion',
+      habitLabel: 'minutes',
+      tiers: [
+        { label: '0 min', points: -5 },
+        { label: '1-15', points: 5 },
+        { label: '16-30', points: 10 },
+        { label: '30+', points: 15 }
+      ],
+      weeklyCap: { enabled: true, direction: 'more', amount: 150 },
+      rewardTarget: 250,
+      rewardName: 'New workout gear or a class',
+      rewardDesc: 'Something that supports the next chapter'
+    },
+    {
+      id: 'meditation',
+      icon: '&#129504;',
+      name: 'More Meditation',
+      desc: 'A daily practice, even just a few minutes.',
+      challengeTitle: 'Stillness Month',
+      intention: 'A little quiet every day',
+      habitLabel: 'minutes',
+      tiers: [
+        { label: '0 min', points: -5 },
+        { label: '5-10', points: 5 },
+        { label: '10-20', points: 10 },
+        { label: '20+', points: 15 }
+      ],
+      weeklyCap: { enabled: false, direction: 'more', amount: 70 },
+      rewardTarget: 250,
+      rewardName: 'A retreat day or spa visit',
+      rewardDesc: 'Somewhere quiet to celebrate'
+    },
+    {
+      id: 'gratitude',
+      icon: '&#10024;',
+      name: 'More Gratitude',
+      desc: 'Note what you appreciated, each day.',
+      challengeTitle: 'Gratitude Month',
+      intention: 'Noticing the good on purpose',
+      habitLabel: 'gratitudes',
+      tiers: [
+        { label: '0', points: -5 },
+        { label: '1', points: 5 },
+        { label: '2', points: 8 },
+        { label: '3+', points: 10 }
+      ],
+      weeklyCap: { enabled: false, direction: 'more', amount: 21 },
+      rewardTarget: 200,
+      rewardName: 'A beautiful journal',
+      rewardDesc: 'To keep the practice going'
+    },
+    {
+      id: 'custom',
+      icon: '&#9965;&#65039;',
+      name: 'Fully Custom',
+      desc: 'Build it from scratch. Your habit, your rules.',
+      challengeTitle: 'My Mindful Month',
+      intention: 'A reset on my own terms',
+      habitLabel: 'units',
+      tiers: [
+        { label: 'Best', points: 10 },
+        { label: 'Good', points: 5 },
+        { label: 'Okay', points: 0 },
+        { label: 'Rough', points: -10 }
+      ],
+      weeklyCap: { enabled: false, direction: 'less', amount: 7 },
+      rewardTarget: 200,
+      rewardName: '',
+      rewardDesc: ''
+    }
+  ];
+
+  function defaultMilestones(target) {
+    return [
+      { points: Math.round(target * 0.25), title: 'Something small & lovely', desc: 'A little indulgence to mark the start of real progress' },
+      { points: Math.round(target * 0.5), title: 'A slow moment', desc: 'Coffee out, a walk in a favorite place, time just for you' },
+      { points: Math.round(target * 0.75), title: 'A meaningful treat', desc: 'Something you\'ve been putting off for yourself' },
+      { points: target, title: 'Your reward!', desc: 'You earned every point. Go claim it.' }
+    ];
+  }
+
+  // ===== State =====
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function saveState(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  let state = loadState();
+
+  // ===== Helpers =====
+  function dateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function parseDate(str) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  function showScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(name + 'Screen').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ===== Welcome screen render =====
+  function renderTemplates() {
+    const grid = document.getElementById('templateGrid');
+    grid.innerHTML = '';
+    TEMPLATES.forEach(t => {
+      const card = document.createElement('button');
+      card.className = 'template-card';
+      card.innerHTML = `
+        <div class="template-icon">${t.icon}</div>
+        <div class="template-name">${t.name}</div>
+        <div class="template-desc">${t.desc}</div>
+      `;
+      card.addEventListener('click', () => openSetup(t));
+      grid.appendChild(card);
+    });
+  }
+
+  // ===== Setup screen =====
+  let currentTemplate = null;
+  let editingExisting = false;
+
+  function nextMonday() {
+    const d = new Date();
+    const day = d.getDay();
+    const diff = (8 - day) % 7 || 7;
+    d.setDate(d.getDate() + diff);
+    return d;
+  }
+
+  function openSetup(template, fromExisting) {
+    currentTemplate = template;
+    editingExisting = !!fromExisting;
+    const src = fromExisting ? state.settings : template;
+
+    document.getElementById('setupTitle').textContent = fromExisting ? 'Edit your challenge' : `Set up: ${template.name}`;
+
+    document.getElementById('setupName').value = src.name || '';
+    document.getElementById('setupChallengeTitle').value = src.challengeTitle || template.challengeTitle;
+    document.getElementById('setupIntention').value = src.intention || template.intention;
+    document.getElementById('setupHabitLabel').value = src.habitLabel || template.habitLabel;
+    document.getElementById('setupStartDate').value = fromExisting ? src.startDate : dateKey(nextMonday());
+    document.getElementById('setupDuration').value = src.durationDays || 30;
+
+    const tiers = src.tiers || template.tiers;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`tier${i}Label`).value = tiers[i]?.label || '';
+      document.getElementById(`tier${i}Points`).value = tiers[i]?.points ?? '';
+    }
+
+    const cap = src.weeklyCap || template.weeklyCap || { enabled: false, direction: 'less', amount: 7 };
+    document.getElementById('setupWeeklyCapEnabled').checked = cap.enabled;
+    document.getElementById('setupCapDirection').value = cap.direction;
+    document.getElementById('setupCapAmount').value = cap.amount;
+    document.getElementById('weeklyCapFields').style.display = cap.enabled ? 'block' : 'none';
+
+    document.getElementById('setupRewardName').value = src.reward?.name || template.rewardName || '';
+    document.getElementById('setupRewardDesc').value = src.reward?.description || template.rewardDesc || '';
+    document.getElementById('setupRewardTarget').value = src.reward?.targetPoints || template.rewardTarget || 200;
+
+    renderMilestonesEditor(src.milestones || defaultMilestones(src.reward?.targetPoints || template.rewardTarget || 200));
+
+    showScreen('setup');
+  }
+
+  function renderMilestonesEditor(milestones) {
+    const container = document.getElementById('milestonesEditor');
+    container.innerHTML = '';
+    milestones.forEach((m, i) => {
+      const row = document.createElement('div');
+      row.className = 'milestone-row';
+      row.innerHTML = `
+        <input type="number" class="form-input" data-mi="${i}" data-mf="points" value="${m.points}">
+        <input type="text" class="form-input" data-mi="${i}" data-mf="title" value="${m.title}" placeholder="Milestone name">
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function collectMilestones() {
+    const rows = document.querySelectorAll('#milestonesEditor .milestone-row');
+    const result = [];
+    rows.forEach((row, i) => {
+      const pts = parseInt(row.querySelector('[data-mf="points"]').value, 10);
+      const title = row.querySelector('[data-mf="title"]').value.trim();
+      const existing = state?.settings?.milestones?.[i] || defaultMilestones(200)[i];
+      if (!isNaN(pts) && title) {
+        result.push({
+          points: pts,
+          title: title,
+          desc: existing?.desc || ''
+        });
+      }
+    });
+    return result.sort((a, b) => a.points - b.points);
+  }
+
+  document.getElementById('setupWeeklyCapEnabled').addEventListener('change', (e) => {
+    document.getElementById('weeklyCapFields').style.display = e.target.checked ? 'block' : 'none';
+  });
+
+  document.getElementById('setupBack').addEventListener('click', () => {
+    if (editingExisting) { showScreen('tracker'); return; }
+    showScreen('welcome');
+  });
+
+  document.getElementById('setupSave').addEventListener('click', () => {
+    const tiers = [];
+    for (let i = 0; i < 4; i++) {
+      const label = document.getElementById(`tier${i}Label`).value.trim();
+      const pts = parseInt(document.getElementById(`tier${i}Points`).value, 10);
+      if (label && !isNaN(pts)) tiers.push({ label, points: pts });
+    }
+    if (tiers.length < 2) { showToast('Add at least 2 point tiers'); return; }
+
+    const name = document.getElementById('setupName').value.trim();
+    const challengeTitle = document.getElementById('setupChallengeTitle').value.trim() || 'Mindful Month';
+    const intention = document.getElementById('setupIntention').value.trim();
+    const habitLabel = document.getElementById('setupHabitLabel').value.trim() || 'units';
+    const startDate = document.getElementById('setupStartDate').value;
+    const durationDays = Math.max(7, parseInt(document.getElementById('setupDuration').value, 10) || 30);
+
+    const capEnabled = document.getElementById('setupWeeklyCapEnabled').checked;
+    const capDirection = document.getElementById('setupCapDirection').value;
+    const capAmount = parseInt(document.getElementById('setupCapAmount').value, 10) || 7;
+
+    const rewardName = document.getElementById('setupRewardName').value.trim() || 'Your reward';
+    const rewardDesc = document.getElementById('setupRewardDesc').value.trim();
+    const rewardTarget = parseInt(document.getElementById('setupRewardTarget').value, 10) || 200;
+
+    const milestones = collectMilestones();
+
+    const newSettings = {
+      templateId: currentTemplate?.id || 'custom',
+      name, challengeTitle, intention, habitLabel,
+      startDate, durationDays,
+      tiers,
+      weeklyCap: { enabled: capEnabled, direction: capDirection, amount: capAmount },
+      reward: { name: rewardName, description: rewardDesc, targetPoints: rewardTarget },
+      milestones: milestones.length ? milestones : defaultMilestones(rewardTarget)
+    };
+
+    if (editingExisting && state) {
+      const oldSig = JSON.stringify({ s: state.settings.startDate, d: state.settings.durationDays, t: state.settings.tiers });
+      const newSig = JSON.stringify({ s: newSettings.startDate, d: newSettings.durationDays, t: newSettings.tiers });
+      if (oldSig !== newSig) {
+        if (!confirm('Changing dates or tiers will reset your logged days. Continue?')) return;
+        state = { settings: newSettings, log: {} };
+      } else {
+        state.settings = newSettings;
+      }
+    } else {
+      state = { settings: newSettings, log: {} };
+    }
+
+    saveState(state);
+    editingExisting = false;
+    renderTracker();
+    showScreen('tracker');
+    showToast(editingExisting ? 'Settings saved!' : 'Challenge started! Good luck.');
+  });
+
+  // ===== Tracker rendering =====
+  function getDays() {
+    const start = parseDate(state.settings.startDate);
+    const days = [];
+    for (let i = 0; i < state.settings.durationDays; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      days.push(d);
+    }
+    return days;
+  }
+
+  function renderTracker() {
+    if (!state) return;
+    const s = state.settings;
+    const weeksEl = document.getElementById('weeks');
+    weeksEl.innerHTML = '';
+
+    const displayTitle = s.name ? `${s.name}'s ${s.challengeTitle}` : s.challengeTitle;
+    document.getElementById('trackerTitle').textContent = displayTitle;
+    document.getElementById('trackerSubtitle').textContent = s.intention || '';
+
+    const days = getDays();
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    let totalPoints = 0;
+    let daysLogged = 0;
+    let bestDays = 0;
+    let totalUnits = 0;
+
+    const bestIdx = s.tiers.reduce((best, t, i) => t.points > s.tiers[best].points ? i : best, 0);
+
+    document.getElementById('bestDaysLabel').textContent = `${s.tiers[bestIdx].label} days`;
+
+    // Compute current streak (best-tier days in a row ending today or last logged day)
+    let currentStreak = 0;
+    for (let i = days.length - 1; i >= 0; i--) {
+      if (days[i].getTime() > today.getTime()) continue;
+      const v = state.log[dateKey(days[i])];
+      if (v === bestIdx) currentStreak++;
+      else break;
+    }
+
+    // Days left
+    let daysLeft = 0;
+    days.forEach(d => { if (d.getTime() > today.getTime()) daysLeft++; });
+
+    const weekCount = Math.ceil(s.durationDays / 7);
+    for (let w = 0; w < weekCount; w++) {
+      const weekDays = days.slice(w * 7, (w + 1) * 7);
+      let weekUnits = 0;
+      let weekTierCounts = new Array(s.tiers.length).fill(0);
+      weekDays.forEach(d => {
+        const v = state.log[dateKey(d)];
+        if (v !== undefined) weekTierCounts[v]++;
+      });
+
+      const weekDiv = document.createElement('div');
+      weekDiv.className = 'week';
+
+      const firstDay = weekDays[0];
+      const lastDay = weekDays[weekDays.length - 1];
+      const rangeStr = `${monthNames[firstDay.getMonth()]} ${firstDay.getDate()} - ${monthNames[lastDay.getMonth()]} ${lastDay.getDate()}`;
+
+      let capHtml = '';
+      let barHtml = '';
+      if (s.weeklyCap && s.weeklyCap.enabled) {
+        // For cap, use tier index as "amount" proxy - assume tier 0 = 0, tier 1 = 1, etc.
+        // This works for the drinks template. For more complex cases, we approximate using tier points relationship.
+        // Simplification: sum of tier indices as units for less-direction; weeks-of-best-tier count for more.
+        let used;
+        if (s.weeklyCap.direction === 'less') {
+          // Use tier index as drink count (0,1,2,3) — reasonable approximation
+          used = weekDays.reduce((sum, d) => {
+            const v = state.log[dateKey(d)];
+            return sum + (v === undefined ? 0 : v);
+          }, 0);
+        } else {
+          // For "more" direction, count days at best or near-best tier
+          used = weekDays.reduce((sum, d) => {
+            const v = state.log[dateKey(d)];
+            return sum + (v === bestIdx ? 1 : 0);
+          }, 0);
+        }
+        const limit = s.weeklyCap.amount;
+        let capClass = 'cap-safe';
+        let capMsg = '';
+        let barClass = '';
+        let barPct = 0;
+
+        if (s.weeklyCap.direction === 'less') {
+          capMsg = `${used} / ${limit}`;
+          barPct = Math.min(100, (used / limit) * 100);
+          if (used >= limit) { capClass = 'cap-over'; capMsg += ' - over limit'; barClass = 'over'; }
+          else if (used >= limit * 0.75) { capClass = 'cap-close'; capMsg += ' - mind the limit'; barClass = 'close'; }
+        } else {
+          capMsg = `${used} / ${limit} days`;
+          barPct = Math.min(100, (used / limit) * 100);
+          if (used >= limit) { capClass = 'cap-safe'; capMsg += ' - hit target!'; }
+          else if (used >= limit * 0.5) { capClass = 'cap-close'; barClass = 'close'; }
+          else { capClass = 'cap-over'; barClass = 'over'; }
+        }
+        capHtml = `<div class="week-cap ${capClass}">${capMsg}</div>`;
+        barHtml = `<div class="week-bar"><div class="week-bar-fill ${barClass}" style="width: ${barPct}%"></div></div>`;
+      }
+
+      weekDiv.innerHTML = `
+        <div class="week-header">
+          <div class="week-title">Week ${w + 1} &middot; ${rangeStr}</div>
+          ${capHtml}
+        </div>
+        ${barHtml}
+        <div class="days" id="week-${w}-days"></div>
+      `;
+      weeksEl.appendChild(weekDiv);
+
+      const daysEl = document.getElementById(`week-${w}-days`);
+      weekDays.forEach(d => {
+        const key = dateKey(d);
+        const v = state.log[key];
+        const isToday = d.getTime() === today.getTime();
+        const dayEl = document.createElement('div');
+        dayEl.className = 'day' + (v !== undefined ? ' logged' : '') + (isToday ? ' today' : '');
+
+        let pointsHtml = '';
+        if (v !== undefined) {
+          const pts = s.tiers[v].points;
+          totalPoints += pts;
+          daysLogged++;
+          if (v === bestIdx) bestDays++;
+          const cls = pts > 0 ? 'pt-pos' : (pts < 0 ? 'pt-neg' : 'pt-neu');
+          pointsHtml = `<div class="day-points ${cls}">${pts > 0 ? '+' : ''}${pts} pts</div>`;
+        } else {
+          pointsHtml = `<div class="day-points"></div>`;
+        }
+
+        let btnsHtml = '<div class="drink-btns">';
+        s.tiers.forEach((t, i) => {
+          btnsHtml += `<button class="drink-btn ${v === i ? 'selected tier-' + i : ''}" data-key="${key}" data-val="${i}" title="${t.label} (${t.points > 0 ? '+' : ''}${t.points})">${t.label}</button>`;
+        });
+        btnsHtml += '</div>';
+
+        dayEl.innerHTML = `
+          <div class="day-date">${dayNames[d.getDay()]}${isToday ? ' <span class="today-badge">TODAY</span>' : ''}</div>
+          <div class="day-num">${d.getDate()}</div>
+          ${btnsHtml}
+          ${pointsHtml}
+        `;
+        daysEl.appendChild(dayEl);
+      });
+    }
+
+    document.querySelectorAll('.drink-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-key');
+        const val = parseInt(btn.getAttribute('data-val'), 10);
+        if (state.log[key] === val) delete state.log[key];
+        else state.log[key] = val;
+        saveState(state);
+        renderTracker();
+      });
+    });
+
+    document.getElementById('totalPoints').textContent = totalPoints;
+    document.getElementById('daysLogged').textContent = daysLogged;
+    document.getElementById('bestDays').textContent = bestDays;
+    document.getElementById('currentStreak').textContent = currentStreak;
+    document.getElementById('daysLeft').textContent = daysLeft;
+
+    const target = s.reward.targetPoints;
+    const pct = Math.max(0, Math.min(100, (totalPoints / target) * 100));
+    document.getElementById('rewardFill').style.width = pct + '%';
+    document.getElementById('rewardPct').textContent = Math.round(pct) + '%';
+    document.getElementById('rewardProgressLabel').textContent = `Progress toward: ${s.reward.name}`;
+    const remaining = target - totalPoints;
+    let msg;
+    if (totalPoints >= target) msg = `You did it! Time to claim ${s.reward.name}.`;
+    else if (totalPoints >= target * 0.75) msg = `So close - only ${remaining} points to go`;
+    else if (totalPoints >= target * 0.5) msg = `${remaining} points to go - you're more than halfway`;
+    else if (totalPoints > 0) msg = `${remaining} points away from ${s.reward.name}`;
+    else msg = s.reward.description ? `${s.reward.description} - ${target} points away` : `${target} points away from ${s.reward.name}`;
+    document.getElementById('rewardMsg').textContent = msg;
+
+    // Milestones
+    const msEl = document.getElementById('milestonesDisplay');
+    msEl.innerHTML = '';
+    s.milestones.forEach(m => {
+      const unlocked = totalPoints >= m.points;
+      const mEl = document.createElement('div');
+      mEl.className = 'milestone' + (unlocked ? ' unlocked' : '');
+      mEl.innerHTML = `
+        <div class="milestone-header">
+          <div class="milestone-check">${unlocked ? '&#10003;' : ''}</div>
+          <div class="milestone-points">${m.points} pts</div>
+        </div>
+        <div class="milestone-title">${m.title}</div>
+        ${m.desc ? `<div class="milestone-desc">${m.desc}</div>` : ''}
+      `;
+      msEl.appendChild(mEl);
+    });
+
+    document.getElementById('dailyCheckInHint').textContent = `Tap a tier for each day. ${s.tiers.map(t => `${t.label}=${t.points > 0 ? '+' : ''}${t.points}`).join(' · ')}`;
+  }
+
+  // ===== Settings modal =====
+  const settingsModal = document.getElementById('settingsModal');
+  document.getElementById('settingsBtn').addEventListener('click', () => settingsModal.classList.add('active'));
+  document.getElementById('settingsClose').addEventListener('click', () => settingsModal.classList.remove('active'));
+  document.getElementById('editSettingsBtn').addEventListener('click', () => {
+    settingsModal.classList.remove('active');
+    const tpl = TEMPLATES.find(t => t.id === state.settings.templateId) || TEMPLATES[TEMPLATES.length - 1];
+    openSetup(tpl, true);
+  });
+  document.getElementById('settingsExportBtn').addEventListener('click', () => {
+    settingsModal.classList.remove('active');
+    openExport();
+  });
+  document.getElementById('settingsResetBtn').addEventListener('click', () => {
+    if (confirm('Reset everything and start a new challenge? This cannot be undone.')) {
+      state = null;
+      localStorage.removeItem(STORAGE_KEY);
+      settingsModal.classList.remove('active');
+      showScreen('welcome');
+    }
+  });
+
+  // ===== Reset link =====
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm('Reset everything and start a new challenge? This cannot be undone.')) {
+      state = null;
+      localStorage.removeItem(STORAGE_KEY);
+      showScreen('welcome');
+    }
+  });
+
+  // ===== Export / Import =====
+  const exportModal = document.getElementById('exportModal');
+  const importModal = document.getElementById('importModal');
+
+  function openExport() {
+    const payload = { v: 1, state: state, exportedAt: new Date().toISOString() };
+    document.getElementById('exportText').value = JSON.stringify(payload);
+    exportModal.classList.add('active');
+  }
+  document.getElementById('exportBtn').addEventListener('click', openExport);
+  document.getElementById('exportClose').addEventListener('click', () => exportModal.classList.remove('active'));
+  document.getElementById('exportCopy').addEventListener('click', () => {
+    const ta = document.getElementById('exportText');
+    ta.select();
+    try {
+      navigator.clipboard.writeText(ta.value).then(() => showToast('Copied to clipboard!'));
+    } catch (e) {
+      document.execCommand('copy');
+      showToast('Copied!');
+    }
+  });
+
+  document.getElementById('importBtn').addEventListener('click', () => {
+    document.getElementById('importText').value = '';
+    importModal.classList.add('active');
+  });
+  document.getElementById('importCancel').addEventListener('click', () => importModal.classList.remove('active'));
+  document.getElementById('importConfirm').addEventListener('click', () => {
+    const raw = document.getElementById('importText').value.trim();
+    if (!raw) { showToast('Nothing to import'); return; }
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.state && parsed.state.settings) {
+        state = parsed.state;
+        saveState(state);
+        renderTracker();
+        importModal.classList.remove('active');
+        showScreen('tracker');
+        showToast('Imported successfully!');
+      } else {
+        showToast('That text doesn\'t look right');
+      }
+    } catch (e) {
+      showToast('Couldn\'t read that - check the text');
+    }
+  });
+
+  // Close modals on backdrop click
+  [exportModal, importModal, settingsModal].forEach(m => {
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('active'); });
+  });
+
+  // ===== Share =====
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const url = window.location.href.split('?')[0].split('#')[0];
+    try {
+      navigator.clipboard.writeText(url).then(() => showToast('Share link copied!'));
+    } catch (e) {
+      prompt('Copy this link:', url);
+    }
+  });
+
+  // ===== Initial render =====
+  renderTemplates();
+  if (state && state.settings) {
+    renderTracker();
+    showScreen('tracker');
+  } else {
+    showScreen('welcome');
+  }
+})();
+</script>
+
+</body>
+</html>
